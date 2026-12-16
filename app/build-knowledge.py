@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 root = Path(__file__).resolve().parent.parent
-SITE = "https://note.leo0409.work"
+SITE = "https://note.leo0409.com"
 docs = []
 # 조문 본문에는 "진보성" 같은 강학상 용어가 없다. 해설이 그 조문을 근거로 든 기출 번호를 붙여 두면
 # tutor.js가 그 기출의 문제 글을 검색용 글로 붙여 개념어로도 조문이 찾힌다. 부분 해설은 쓰지 않는다

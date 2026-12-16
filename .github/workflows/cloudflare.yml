@@ -70,4 +70,4 @@ jobs:
         run: npm run deploy -- --prebuilt --mode production
       - name: Check production response
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-        run: curl --fail --silent --show-error --retry 5 --retry-all-errors --retry-delay 5 --max-time 30 --output /dev/null https://note.leo0409.work/
+        run: curl --fail --silent --show-error --retry 5 --retry-all-errors --retry-delay 5 --max-time 30 --output /dev/null https://note.leo0409.com/

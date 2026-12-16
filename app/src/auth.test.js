@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { authenticated, authRoute } from "./auth.js";
 
-const ORIGIN = "https://note.leo0409.work";
+const ORIGIN = "https://note.leo0409.com";
 const kv = new Map();
 let allowed = true;
 const env = {

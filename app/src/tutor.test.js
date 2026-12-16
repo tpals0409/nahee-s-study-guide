@@ -12,7 +12,7 @@ assert.equal(found.filter(d=>d.title.startsWith("특허법 제29조")).length,1,
 assert(found.some(d=>d.title.startsWith("특허법 제188의2조")));
 assert.equal(found.length,2);
 const quiz=retrieve("진보성 통상의 기술자","20261107",3,["question"]);
-assert(quiz.length && quiz.every(d=>d.kind==="question" && d.url.startsWith("https://note.leo0409.work/#question/")));
+assert(quiz.length && quiz.every(d=>d.kind==="question" && d.url.startsWith("https://note.leo0409.com/#question/")));
 assert(retrieve("진보성 통상의 기술자","20261107",3).some(d=>d.text.includes("진보성")),"rare query words must outrank law-name fragments");
 assert.throws(()=>validateTutor({messages:[{role:"assistant",content:"x"}]}));
 assert.throws(()=>validateTutor({messages:[{role:"user",content:"x",images:[{media_type:"text/html",data:"AAAA"}]}]}));

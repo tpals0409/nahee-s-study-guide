@@ -1,5 +1,5 @@
 // Google 로그인과 서버 세션. 항목 번호는 UI GuideBook 로그인 보안 체크리스트를 가리킨다.
-const ORIGINS = new Set(["https://note.leo0409.work", "http://localhost:5173"]);
+const ORIGINS = new Set(["https://note.leo0409.com", "http://localhost:5173"]);
 const AUTHORIZE = "https://accounts.google.com/o/oauth2/v2/auth";
 const TOKEN = "https://oauth2.googleapis.com/token";
 const CERTS = "https://www.googleapis.com/oauth2/v3/certs";

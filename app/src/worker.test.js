@@ -13,7 +13,7 @@ const env = {
 		delete: async (k) => void kv.delete(k),
 	},
 };
-const ORIGIN = "https://note.leo0409.work";
+const ORIGIN = "https://note.leo0409.com";
 const token = await createSession(env);
 const post = (path, body, session = token, origin = ORIGIN) =>
 	worker.fetch(new Request(`${ORIGIN}${path}`, { method: "POST", headers: { origin, cookie: `session=${session}` }, body: JSON.stringify(body) }), env);

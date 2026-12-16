@@ -8,7 +8,7 @@ import { syncState } from "./store.js";
 const MODEL = "claude-opus-5-5";
 const FALLBACK = { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" };
 // ponytail: 그림은 공개 주소를 Claude가 직접 받는다. 사이트를 잠그면 base64로 바꿔야 한다
-const SITE = "https://note.leo0409.work";
+const SITE = "https://note.leo0409.com";
 
 const SYSTEM = `당신은 변리사 1차 시험 과외 선생님입니다. 학습자 나희에게 기출문제를 설명합니다.
 - 말투는 존댓말이고 군더더기 없이, 근거가 되는 법 조문이나 판례, 과학 개념을 짧게 밝힙니다.

@@ -6,7 +6,7 @@ export default defineConfig(() => ({
 		name: "hapgyeok-note",
 		compatibilityDate: "2026-10-01",
 		entrypoint,
-		domains: ["note.leo0409.work"],
+		domains: ["note.leo0409.com"],
 		workersDev: false,
 		// Anthropic 이 일부 지역 서버의 요청을 403 으로 막아서 실행 위치를 미국으로 고정한다
 		placement: { region: "aws:us-east-1" },
