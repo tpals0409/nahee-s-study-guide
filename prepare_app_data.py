@@ -24,6 +24,13 @@ CIVIL_TOPICS = {
     "채권총론": r"채무불이행|채권의 양도|이행지체|이행불능|수령지체|손해배상액|채권자대위|채권자취소|사해행위|연대|보증|변제|상계|경개|면제|혼동|공탁|채권양도|채무인수|이행인수|불가분|다수당사자|대물변제|이자",
     "채권각론": r"계약|매매|임대차|전대|도급|위임|증여|교환|소비대차|사용대차|고용|여행|현상광고|임치|조합|화해|불법행위|부당이득|사무관리|해제|해지|담보책임|위험부담|동시이행|사용자책임|공작물",
 }
+# 낱말을 더하면 다른 문제의 파트까지 바뀌어서 틀린 문제만 번호로 정한다
+TOPIC_FIXES = {id: name for name, ids in {
+    "디자인보호법": "2012-1-32 2021-1-31 2022-1-31",
+    "민법총칙": "2014-2-03 2015-2-08 2016-2-01 2017-2-01 2017-2-04 2018-2-03 2018-2-08 2019-2-01 2021-2-05 2024-2-01 2025-2-01 2025-2-04 2026-2-01",
+    "물권법": "2024-2-14",
+    "채권총론": "2014-2-35 2018-2-26 2020-2-30 2023-2-27 2024-2-25 2025-2-28 2026-2-29",
+}.items() for id in ids.split()}
 SCIENCE_TOPICS = ("물리", "화학", "생물", "지구과학")  # 시험지는 10문제씩 이 순서
 BLOCKING = {"stem_empty", "choices_incomplete", "figures_not_available"}  # review_unsure, choice_is_figure 는 참고 표시라 출제 가능
 UNANSWERABLE = {"2015-3-12"}  # 원본 인쇄에서 구조식이 비어 있음
@@ -74,7 +81,7 @@ def clean(q):
     fixed = bool(images or MARK.search(stem + "".join(choices))) or all(re.match(r"\s*\d", c) for c in choices)
     return {k: q[k] for k in ("id", "year", "round", "session", "subject", "number", "answer")} | {
         "stem": stem.strip(), "choices": choices, "fixed": fixed,
-        "topic": topic(q["subject"], q["number"], stem, choices),
+        "topic": TOPIC_FIXES.get(q["id"]) or topic(q["subject"], q["number"], stem, choices),
         "images": images, "figure": bool(images and FIGURE.search(stem + "".join(choices)))}
 
 
@@ -99,6 +106,7 @@ def check():
     assert topic("민법개론", 1, "표현대리에 관한 설명", ["가"]) == "민법총칙"
     assert topic("민법개론", 1, "저당권에 관한 설명", ["가"]) == "물권법"
     assert topic("산업재산권법", 1, "상표법상 상표에 관한 설명", ["특허"]) == "상표법"
+    assert clean(base | {"id": "2024-2-14", "stem": "취소에 관한 설명", "choices": list("가나다라마")})["topic"] == "물권법"
     sample = next(q for q in json.loads((ROOT / "data/questions.json").read_text(encoding="utf8"))["questions"] if q["id"] == "2009-3-06")
     c = clean(sample)
     assert c["images"] == ["images/2009-3-06_1.png"] and c["fixed"] and c["figure"]  # 빈 띠 _2 는 빠진다
